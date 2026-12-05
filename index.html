@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rủi ro &amp; Đạo đức AI trong Khai phá Dữ liệu Khách hàng — Nhóm 6 (Giáng sinh)</title>
+  <meta name="description" content="Bài thuyết trình tương tác chủ đề Giáng sinh: Rủi ro và đạo đức khi ứng dụng AI trong khai phá dữ liệu khách hàng — Học phần AIS1503, Nhóm 6." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;0,9..144,800;1,9..144,600&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-theme="crimson">
+  <!-- Subtle SVG handcrafted craft filters injected by JS -->
+  <div id="svg-defs-host" aria-hidden="true"></div>
+
+  <!-- Festive Multi-Plane 3D Parallax Snow & Golden Bokeh Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle 35mm Warm Cinema Film Grain & Cozy Soft Vignette -->
+  <div class="cinema-grain" aria-hidden="true"></div>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+  <div class="cinema-godrays" aria-hidden="true"></div>
+
+  <!-- Top Twinkling String Fairy Lights across theater edge -->
+  <div class="fairy-garland" id="fairy-garland" aria-hidden="true"></div>
+
+  <!-- Floating Top Presentation Control Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button class="brand-pill" id="btn-home" title="Về trang bìa (Phím Home)">
+        <span class="brand-dot" aria-hidden="true">★</span>
+        <span class="brand-text">AIS1503 · Nhóm 6</span>
+      </button>
+      <div class="chapter-pill" id="chapter-pill" aria-live="polite">
+        <span class="chapter-icon" id="chapter-icon"></span>
+        <span class="chapter-label" id="chapter-label">Mở màn · Cây thông &amp; Ông già Noel</span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <!-- Music Control + Popover -->
+      <div class="music-wrap">
+        <button class="ctrl-btn ctrl-music" id="btn-music" aria-expanded="false" aria-haspopup="true" title="Nhạc nền Giáng sinh (Phím M)">
+          <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="ctrl-label" id="music-btn-label">Bật nhạc Noel</span>
+        </button>
+        <div class="music-popover" id="music-popover" role="dialog" aria-label="Điều khiển nhạc Giáng sinh" hidden>
+          <div class="mp-head">
+            <span class="mp-title">Hộp nhạc Giáng sinh</span>
+            <button class="mp-play-btn" id="mp-toggle-play">Phát</button>
+          </div>
+          <div class="mp-tracks" id="mp-tracks"></div>
+          <div class="mp-row">
+            <label for="mp-volume">Âm lượng</label>
+            <input type="range" id="mp-volume" min="0" max="100" value="42" />
+          </div>
+          <div class="mp-row mp-row-toggle">
+            <span>Âm thanh chuông &amp; nhảy</span>
+            <button class="mp-chip is-on" id="mp-toggle-sfx">Bật</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="ctrl-btn" id="btn-cursor" title="Bật/tắt con trỏ Ông già Noel nhảy (Phím C)">
+        <span class="ctrl-ico" aria-hidden="true">🎅</span>
+        <span class="ctrl-label">Con trỏ</span>
+      </button>
+
+      <button class="ctrl-btn" id="btn-snow" title="Chế độ tuyết rơi (Phím S)">
+        <span class="ctrl-ico" aria-hidden="true">❄</span>
+        <span class="ctrl-label" id="snow-label">Tuyết</span>
+      </button>
+
+      <button class="ctrl-btn" id="btn-grid" title="Xem tổng quan tất cả slide (Phím G)">
+        <span class="ctrl-ico" aria-hidden="true">▦</span>
+        <span class="ctrl-label">Bản đồ</span>
+      </button>
+
+      <button class="ctrl-btn ctrl-icon-only" id="btn-fullscreen" title="Toàn màn hình (Phím F)" aria-label="Toàn màn hình">
+        <span aria-hidden="true">⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Presentation Stage -->
+  <main class="stage-viewport" id="stage-viewport" role="main" aria-roledescription="presentation">
+    <!-- Left/Right Edge Arrow Helpers -->
+    <button class="side-arrow side-prev" id="side-prev" aria-label="Slide trước (←)" title="Slide trước (←)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+    <button class="side-arrow side-next" id="side-next" aria-label="Slide tiếp theo (→)" title="Slide tiếp theo (→)">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    </button>
+
+    <!-- Active Slide Host -->
+    <div class="slide-deck" id="slide-deck"></div>
+
+    <!-- Cinematic Transition FX Overlay Layer -->
+    <div class="cinema-wipe-layer" id="cinema-wipe-layer" aria-hidden="true">
+      <div class="wipe-curtain wipe-curtain-l"></div>
+      <div class="wipe-curtain wipe-curtain-r"></div>
+      <div class="wipe-iris"></div>
+      <div class="wipe-snow-gust"></div>
+      <div class="wipe-sleigh" id="wipe-sleigh"></div>
+      <div class="wipe-flare"></div>
+      <!-- Snappy Character Cameo Ribbon on Chapter Change -->
+      <div class="cameo-toast" id="cameo-toast">
+        <span class="cameo-ico" id="cameo-ico"></span>
+        <div class="cameo-meta">
+          <span class="cameo-kicker" id="cameo-kicker"></span>
+          <strong class="cameo-name" id="cameo-name"></strong>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating First-Visit Music Nudge Pill (non-blocking!) -->
+  <button class="music-nudge" id="music-nudge" title="Nhấn để phát nhạc Giáng sinh du dương">
+    <span class="nudge-bell">♪</span>
+    <span>Bật nhạc nền Giáng sinh</span>
+  </button>
+
+  <!-- Bottom Interactive Christmas Journey Track with Jumping Santa Pointer! -->
+  <footer class="journey-bar" role="navigation" aria-label="Thanh điều hướng slide">
+    <div class="journey-snow-lip" aria-hidden="true"></div>
+    <div class="journey-inner">
+      <button class="nav-round" id="btn-prev" aria-label="Slide trước" title="Slide trước (←)">‹</button>
+
+      <div class="journey-track-wrap" id="journey-track-wrap">
+        <div class="journey-rail">
+          <div class="journey-rail-fill" id="journey-rail-fill"></div>
+        </div>
+        <!-- Hopping Santa Claus Pointer jumping across stations! -->
+        <div class="santa-jumper" id="santa-jumper" aria-hidden="true">
+          <div class="santa-jumper-body" id="santa-jumper-body"></div>
+          <div class="santa-jumper-shadow"></div>
+        </div>
+        <div class="journey-stations" id="journey-stations" role="tablist"></div>
+      </div>
+
+      <button class="nav-round" id="btn-next" aria-label="Slide tiếp theo" title="Slide tiếp theo (→)">›</button>
+
+      <div class="slide-counter" id="slide-counter" title="Nhấn G để xem bản đồ tất cả slide">
+        <strong id="counter-cur">01</strong><span>/</span><span id="counter-total">16</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide Overview Map Modal (Press G) -->
+  <div class="overview-modal" id="overview-modal" role="dialog" aria-modal="true" aria-label="Bản đồ hành trình 16 slide" hidden>
+    <div class="overview-backdrop" id="overview-backdrop"></div>
+    <div class="overview-panel">
+      <div class="overview-head">
+        <div>
+          <span class="overview-kicker">HÀNH TRÌNH GIÁNG SINH · NHÓM 6</span>
+          <h2>Bản đồ các chương &amp; nhân vật</h2>
+        </div>
+        <button class="overview-close" id="overview-close" aria-label="Đóng bản đồ">✕</button>
+      </div>
+      <div class="overview-grid" id="overview-grid"></div>
+      <div class="overview-foot">
+        <span>Phím tắt: <kbd>←</kbd> <kbd>→</kbd> chuyển slide · <kbd>M</kbd> nhạc nền · <kbd>C</kbd> con trỏ Ông già Noel · <kbd>S</kbd> tuyết · <kbd>G</kbd> bản đồ · <kbd>F</kbd> toàn màn hình</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Animated Jumping Santa Mouse Cursor -->
+  <div id="santa-cursor-dot" aria-hidden="true"></div>
+  <div id="santa-cursor" aria-hidden="true">
+    <div class="santa-cursor-halo"></div>
+    <div class="santa-cursor-sprite"></div>
+  </div>
+
+  <!-- Classic script tags (100% compatible with both http:// AND direct file:// double-click!) -->
+  <script src="js/audio.js"></script>
+  <script src="js/stickers.js"></script>
+  <script src="js/dioramas.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/slides-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
